@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import Actions from "./Actions";
@@ -6,29 +5,25 @@ import Search from "./Search";
 
 export default function Header() {
   return (
-    <div className="header">
-      <div className="screen flex justify-between">
-        <Link href={"/"}>
-          <div className="flex items-center gap-x-4 transition ease-in-out hover:opacity-75">
-            <div className="header-img">
-              <Image
-                src={"/favicon.ico"}
-                alt="Logo"
-                width={35}
-                height={35}
-                className="size-8 rounded-full"
-              />
-            </div>
-            <div className="hidden lg:block">
-              <p className="font-serif font-semibold">Shopora</p>
-            </div>
-          </div>
+    <header className="header">
+      <div className="screen flex h-16 items-center gap-3 px-4 md:gap-5">
+        <Link href="/" className="flex shrink-0 items-center gap-2.5">
+          <span className="bg-foreground text-background grid size-8 place-items-center rounded-full font-serif text-sm leading-none">
+            S
+          </span>
+          <span className="font-serif text-lg tracking-tight max-sm:hidden">
+            Shopora
+          </span>
         </Link>
-        <Suspense>
+        <Suspense
+          fallback={
+            <div className="bg-muted/70 h-10 min-w-0 flex-1 rounded-full" />
+          }
+        >
           <Search />
         </Suspense>
         <Actions />
       </div>
-    </div>
+    </header>
   );
 }

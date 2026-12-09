@@ -1,9 +1,9 @@
 "use client";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { SearchIcon, X } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { Button } from "../ui/button";
-import { Input } from "../ui/input";
 
 export default function Search() {
   const pathname = usePathname();
@@ -36,36 +36,37 @@ export default function Search() {
     }
     setValue("");
   };
+
   return (
-    <form
-      onSubmit={onSubmit}
-      className="relative flex w-full items-center lg:w-100"
-    >
+    <form onSubmit={onSubmit} className="relative min-w-0 flex-1">
+      <Button
+        type="submit"
+        variant="ghost"
+        size="icon-sm"
+        aria-label="Search"
+        className="absolute top-1/2 left-1 -translate-y-1/2 rounded-full"
+      >
+        <SearchIcon />
+      </Button>
       <Input
         value={value}
         onChange={(e) => setValue(e.target.value)}
-        placeholder="Search for products..."
-        className="rounded-r-none bg-transparent focus-visible:ring-0 focus-visible:ring-transparent focus-visible:ring-offset-0 dark:bg-transparent"
+        placeholder="Search"
+        aria-label="Search for products"
+        className="bg-muted/70 focus-visible:border-ring focus-visible:ring-ring/30 dark:bg-muted/40 h-10 rounded-full border-transparent pr-10 pl-10"
       />
       {value && (
         <Button
           variant="ghost"
-          size="icon"
+          size="icon-sm"
           type="button"
-          className="absolute right-9"
+          aria-label="Clear search"
+          className="absolute top-1/2 right-1.5 -translate-y-1/2 rounded-full"
           onClick={onClear}
         >
-          <X className="text-muted-foreground cursor-pointer transition ease-in-out hover:opacity-75" />
+          <X />
         </Button>
       )}
-      <Button
-        variant="ghost"
-        size="icon"
-        type="submit"
-        className="rounded-l-none border border-stone-200 dark:border-stone-800"
-      >
-        <SearchIcon className="size-5" />
-      </Button>
     </form>
   );
 }

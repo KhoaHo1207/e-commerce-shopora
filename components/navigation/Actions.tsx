@@ -1,33 +1,41 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
+import { ModeToggle } from "@/components/theme-toggle";
+import { ShoppingBag } from "lucide-react";
 import { useRouter } from "next/navigation";
 
-import { Button } from "@/components/ui/button";
-
-import { Loader2, ShoppingCart } from "lucide-react";
-
-const Actions = ({ isAdmin }: { isAdmin: boolean }) => {
+const Actions = ({ isAdmin: _isAdmin = false }: { isAdmin?: boolean }) => {
   const router = useRouter();
 
   return (
-    <div className="ml-2 flex items-center justify-end gap-x-1 lg:ml-0">
-      <Button onClick={() => router.push("/login")}>Login</Button>
-
+    <div className="flex shrink-0 items-center gap-0.5 sm:gap-1">
+      <ModeToggle />
       <Button
         variant="ghost"
         size="icon"
         aria-label="Cart"
-        className="relative"
+        className="relative rounded-full"
         onClick={() => router.push("/cart")}
       >
-        <ShoppingCart className="size-5" />
+        <ShoppingBag className="size-5" />
         <span className="cart-number">{0}</span>
       </Button>
-
-      <span className="inline-flex size-8 items-center justify-center">
-        <Loader2 className="size-5 animate-spin" />
-      </span>
-      <div className="flex h-8 items-center px-1 text-sm">UserButton</div>
+      <Button
+        variant="outline"
+        className="ml-1 hidden h-9 rounded-full px-4 sm:inline-flex"
+        onClick={() => router.push("/login")}
+      >
+        Sign in
+      </Button>
+      <button
+        type="button"
+        aria-label="Account"
+        onClick={() => router.push("/login")}
+        className="bg-muted text-foreground ml-1 grid size-8 place-items-center rounded-full text-xs font-medium sm:hidden"
+      >
+        U
+      </button>
     </div>
   );
 };

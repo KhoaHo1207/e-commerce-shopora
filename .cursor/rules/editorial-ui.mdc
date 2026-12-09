@@ -1,0 +1,14 @@
+---
+description: Keep Shopora UI in the editorial fashion style
+alwaysApply: true
+---
+
+# Editorial UI
+
+When adding or restyling interface, follow `DESIGN.md` at the repo root.
+
+- Photography first, short serif titles, wide space, one accent (`primary`).
+- Media uses `rounded-2xl`. Controls use `rounded-full`.
+- Use theme tokens (`background`, `foreground`, `muted`, `border`, `primary`). Skip hard-coded grays and heavy shadows.
+- Header stays a blurred `h-16` bar. Product images stay `aspect-3/4`.
+- Hover only scales a cropped image. Do not translate the whole photo.
